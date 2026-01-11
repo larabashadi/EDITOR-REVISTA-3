@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>PDF Editor</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0e1930;
+      --card:#0c1730;
+      --text:#e7eefc;
+      --muted:#9bb0d0;
+      --accent:#a3532a;
+      --accent2:#d94b5e;
+      --line:rgba(255,255,255,.08);
+    }
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Helvetica,Arial;background:radial-gradient(1200px 500px at 20% 0%, rgba(217,75,94,.35), transparent 60%), radial-gradient(1000px 500px at 80% 20%, rgba(163,83,42,.35), transparent 60%), var(--bg); color:var(--text);}
+    .wrap{max-width:1050px;margin:0 auto;padding:38px 18px 60px;}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+    .pill{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.03)}
+    .hero{margin-top:36px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,.35);}
+    h1{margin:0 0 10px;font-size:42px;line-height:1.05}
+    p{color:var(--muted);margin:0 0 14px;line-height:1.55}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(90deg, var(--accent), var(--accent2)); color:white; border:none; padding:13px 16px;border-radius:14px;font-weight:700;cursor:pointer;text-decoration:none}
+    .btn:active{transform:translateY(1px)}
+    .grid{margin-top:18px;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .feat{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(0,0,0,.18)}
+    .feat b{display:block;margin-bottom:6px}
+    .small{font-size:13px}
+    .how{margin-top:18px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    .step{border:1px dashed var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)}
+    footer{margin-top:22px;color:var(--muted);font-size:13px}
+    @media (max-width:920px){.hero{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span style="width:34px;height:34px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent2));display:inline-block"></span>
+        <span>PDF Editor</span>
+        <span class="pill">Render all‑in‑one</span>
+      </div>
+      <a class="btn" href="/editor/">Abrir editor →</a>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>Edita PDFs de forma directa, rápida y visual.</h1>
+        <p>
+          Sube un PDF, detecta texto e imágenes, sustitúyelos o elimínalos de verdad,
+          añade páginas nuevas (incluida una página de publicidad con cuadrícula) y descarga el PDF final sin salir del editor.
+        </p>
+        <div class="grid">
+          <div class="feat"><b>Eliminar seleccionado</b><span class="small">Borra contenido real del PDF (texto o imagen) dentro del área seleccionada.</span></div>
+          <div class="feat"><b>Imágenes al instante</b><span class="small">Al elegir una imagen se inserta o sustituye automáticamente, sin pasos extra.</span></div>
+          <div class="feat"><b>Publicidad con cuadrícula</b><span class="small">Elige número de casillas y orientación vertical/horizontal.</span></div>
+          <div class="feat"><b>Descarga sin redirecciones</b><span class="small">El botón descarga el PDF como archivo, sin abrir otra página.</span></div>
+        </div>
+
+        <div class="how">
+          <h3 style="margin:18px 0 8px">Cómo se usa</h3>
+          <div class="steps">
+            <div class="step"><b>1) Sube tu PDF</b><div class="small">Usa “Seleccionar archivo” y navega por las páginas.</div></div>
+            <div class="step"><b>2) Selecciona o dibuja</b><div class="small">Activa detección o dibuja un área para texto/imagen.</div></div>
+            <div class="step"><b>3) Aplica y descarga</b><div class="small">Haz cambios y descarga el PDF final.</div></div>
+          </div>
+        </div>
+
+        <footer>Consejo: Si Render “se despierta” al abrir, espera unos segundos y vuelve a intentar la primera acción.</footer>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px">¿Qué puedes hacer?</h3>
+        <ul style="color:var(--muted);line-height:1.6;margin:0;padding-left:18px">
+          <li>Detectar texto y editarlo (se elimina lo anterior y se inserta lo nuevo).</li>
+          <li>Detectar imágenes y sustituirlas.</li>
+          <li>Eliminar contenido seleccionado (realmente).</li>
+          <li>Crear páginas nuevas, duplicar o eliminar páginas.</li>
+          <li>Crear una página de publicidad con cuadrícula configurable.</li>
+        </ul>
+        <div style="margin-top:14px">
+          <a class="btn" href="/editor/">Entrar al editor →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

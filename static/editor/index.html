@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>PDF Editor - Editor</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="/editor/styles.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto:wght@400;700&family=Montserrat:wght@400;600;700&family=Poppins:wght@400;600;700&family=Lato:wght@400;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="topbar">
+    <div class="left">
+      <a class="home" href="/">← Inicio</a>
+      <div class="title">PDF Editor</div>
+      <div class="badge" id="statusBadge">Sin PDF</div>
+    </div>
+    <div class="right">
+      <label class="filebtn">
+        Seleccionar archivo
+        <input id="fileInput" type="file" accept="application/pdf"/>
+      </label>
+      <button class="btn" id="prevBtn">◀ Página</button>
+      <button class="btn" id="nextBtn">Página ▶</button>
+      <div class="sep"></div>
+      <button class="btn" id="toggleTextBtn">Detectar texto: OFF</button>
+      <button class="btn" id="toggleImgBtn">Detectar imágenes: OFF</button>
+      <div class="sep"></div>
+      <button class="btn" id="addTextBtn">+ Texto</button>
+      <button class="btn" id="addImgBtn">+ Imagen</button>
+      <input id="imgInput" type="file" accept="image/*" style="display:none"/>
+      <div class="sep"></div>
+      <button class="btn" id="addPageBtn">+ Página</button>
+      <button class="btn" id="adPageBtn">+ Página publicidad</button>
+      <button class="btn" id="dupBtn">Duplicar</button>
+      <button class="btn danger" id="delPageBtn">Eliminar pág.</button>
+      <button class="btn primary" id="downloadBtn">Descargar PDF</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel">
+      <div class="panelTitle">
+        <div>Selección</div>
+        <div class="pill" id="selType">Nada</div>
+      </div>
+
+      <div class="grid2">
+        <label>X <input id="xInp" type="number" step="0.1"></label>
+        <label>Y <input id="yInp" type="number" step="0.1"></label>
+        <label>Ancho <input id="wInp" type="number" step="0.1"></label>
+        <label>Alto <input id="hInp" type="number" step="0.1"></label>
+      </div>
+
+      <div class="row">
+        <button class="btn danger wfull" id="deleteSelectedBtn" disabled>Eliminar seleccionado</button>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="panelTitle">
+        <div>Texto (formato)</div>
+        <label class="chk"><input type="checkbox" id="redactTextChk" checked> Eliminar lo anterior</label>
+      </div>
+
+      <div class="toolbar">
+        <button class="tool" data-cmd="bold"><b>B</b></button>
+        <button class="tool" data-cmd="italic"><i>I</i></button>
+        <button class="tool" data-cmd="underline"><u>U</u></button>
+        <label class="toolLabel">Color <input type="color" id="textColor" value="#000000"/></label>
+        <label class="toolLabel">Tamaño <input type="number" id="textSize" value="16" min="6" max="96"/></label>
+        <label class="toolLabel">Fuente
+          <select id="textFont">
+  <option value="Inter">Inter</option>
+  <option value="Roboto">Roboto</option>
+  <option value="Montserrat">Montserrat</option>
+  <option value="Poppins">Poppins</option>
+  <option value="Lato">Lato</option>
+  <option value="Playfair Display">Playfair Display</option>
+  <option value="Helvetica">Helvetica</option>
+  <option value="Times">Times</option>
+  <option value="Courier">Courier</option>
+</select>
+        </label>
+      </div>
+
+      <div class="editorBox" contenteditable="true" id="richEditor" spellcheck="false">
+        <div style="color:#9bb0d0">Escribe aquí…</div>
+      </div>
+
+      <div class="grid2">
+        <label>Alineación
+          <select id="alignSel">
+            <option value="0">Izquierda</option>
+            <option value="1">Centrado</option>
+            <option value="2">Derecha</option>
+          </select>
+        </label>
+        <label>Fondo (opcional)
+          <input type="color" id="bgColor" value="#ffffff"/>
+        </label>
+      </div>
+
+      <div class="row">
+        <button class="btn primary wfull" id="applyTextBtn">Aplicar texto</button>
+      </div>
+
+      <div class="hint">
+        Para añadir texto o imagen: pulsa <b>+ Texto</b> o <b>+ Imagen</b> y dibuja un rectángulo sobre la página.
+        Para reemplazar: selecciona un bloque detectado y usa <b>+ Imagen</b> o edita el texto y pulsa <b>Aplicar</b>.
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="pagebar">
+        <div id="pageInfo">Página -</div>
+        <div class="muted" id="fileName"></div>
+      </div>
+      <div class="canvasWrap" id="canvasWrap">
+        <img id="pageImg" alt="Página PDF"/>
+        <div id="overlay"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="/editor/app.js"></script>
+</body>
+</html>
